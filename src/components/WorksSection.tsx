@@ -87,6 +87,30 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
       ? repos
       : repos.filter((repo) => repo.language === activeLanguage);
 
+  const fallbackDescriptions: Record<string, string> = {
+    'Robotics-Engineering-Journey':
+      'Hands-on Python learning in robot sensing, computer vision, decision-making, control, kinematics and odometry.',
+    'Deep-Learning-With-PyTorch':
+      'Jupyter Notebook exercises covering PyTorch tensors, neural-network fundamentals and convolutional neural networks.',
+    'local-document-qa-rag':
+      'Experimental PDF question-answering project using document retrieval and page-level source citations.',
+    'Bharaat-AI':
+      'Self-hosted multimodal AI platform prototype exploring local model routing, RAG, agents, media workflows and evaluation.',
+    'portfolio':
+      'Personal portfolio presenting AI/ML Engineering, Deep Learning, Robotics learning and selected projects.',
+    'Tesla360':
+      'Automotive perception and navigation prototype with deterministic computer-vision and vehicle-intelligence features.',
+    'TradeSmart-AI':
+      'Non-custodial Indian market research and portfolio-intelligence software prototype.',
+    'SmartCode':
+      'Local-first AI coding workbench prototype with project context, staged code review and VS Code integration.',
+  };
+
+  const getRepoDescription = (repo: GitHubRepoItem) =>
+    repo.description?.trim() ||
+    fallbackDescriptions[repo.name] ||
+    'Project repository and ongoing development work.';
+
   const formatYear = (isoDate: string) => {
     const parsed = new Date(isoDate);
     return Number.isNaN(parsed.getTime()) ? '2026' : String(parsed.getFullYear());
@@ -291,7 +315,7 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
                   </h3>
 
                   <p className="text-sm leading-relaxed text-[#A1A1AA] line-clamp-3">
-                    {repo.description}
+                    {getRepoDescription(repo)}
                   </p>
                 </div>
 
@@ -358,7 +382,7 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
                     {formatRepoTitle(selectedRepo.name)}
                   </h3>
                   <p className="text-sm md:text-base text-[#A1A1AA] leading-relaxed">
-                    {selectedRepo.description}
+                    {getRepoDescription(selectedRepo)}
                   </p>
                 </div>
 
