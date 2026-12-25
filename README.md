@@ -56,3 +56,7 @@ A ready-to-use GitHub profile README draft is included in
 To show it on your GitHub profile, create a **public repository named exactly
 `denishkanani`** (same as your GitHub username) and use the draft file's
 contents as that repository's `README.md`.
+
+A ready-to-apply list of repository descriptions, topics, and recommended pinned
+repositories is also included in
+[`GITHUB_REPOSITORY_METADATA.md`](./GITHUB_REPOSITORY_METADATA.md).
