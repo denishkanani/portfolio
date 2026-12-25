@@ -46,3 +46,13 @@ The portfolio also includes an in-browser profile editor. Changes made in that e
 ---
 
 This portfolio represents my current learning stage and project work. It does not claim professional employment experience or expert-level proficiency in technologies I am still learning.
+
+
+## GitHub Profile README
+
+A ready-to-use GitHub profile README draft is included in
+[`GITHUB_PROFILE_README.md`](./GITHUB_PROFILE_README.md).
+
+To show it on your GitHub profile, create a **public repository named exactly
+`denishkanani`** (same as your GitHub username) and use the draft file's
+contents as that repository's `README.md`.
